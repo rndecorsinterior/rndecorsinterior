@@ -1,0 +1,35 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Raw local catalog PDFs & showroom photo archive (~1GB; individual PDFs up to 269MB exceed GitHub's 100MB limit)
+# (Preserved locally; all optimized production web assets are in public/assets/)
+Rn Decors image/
+
+# Offline browser dump
+RN DECORS _ Interior & Exterior Wall Panels in Sheohar.html
+RN DECORS _ Interior & Exterior Wall Panels in Sheohar_files/
+
+# Scratch scripts
+check_all_photos.py
