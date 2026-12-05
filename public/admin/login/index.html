@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>RN DECORS — Administrator Login</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #0E0B09;
+      color: #FAF8F5;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: #171310;
+      border: 1px solid #3E322A;
+      padding: 2.5rem 2rem;
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid #3E322A;
+      padding-bottom: 1.5rem;
+    }
+
+    .brand-name {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      color: #FAF8F5;
+    }
+
+    .brand-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #C49A58;
+      margin-top: 0.25rem;
+      font-weight: 600;
+    }
+
+    .admin-badge {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #8A7D74;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-family: 'Courier New', monospace;
+    }
+
+    label {
+      display: block;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #8A7D74;
+      font-family: 'Courier New', monospace;
+      margin-bottom: 0.4rem;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      background: #0E0B09;
+      border: 1px solid #3E322A;
+      color: #FAF8F5;
+      font-size: 0.875rem;
+      padding: 0.7rem 0.875rem;
+      outline: none;
+      font-family: inherit;
+      margin-bottom: 1.1rem;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: #C49A58;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      background: #C49A58;
+      color: #171310;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      padding: 0.85rem 1rem;
+      border: none;
+      cursor: pointer;
+      font-family: 'Courier New', monospace;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    button[type="submit"]:hover {
+      background: #B38844;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #5C5048;
+      text-decoration: none;
+      font-family: 'Courier New', monospace;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: #8A7D74;
+    }
+
+    .notice {
+      font-size: 0.6rem;
+      color: #5C5048;
+      text-align: center;
+      margin-top: 1.25rem;
+      font-family: 'Courier New', monospace;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <div class="brand-name">RN DECORS</div>
+      <div class="brand-sub">Administrator Access</div>
+    </div>
+
+    <div class="admin-badge">Restricted — Staff Only</div>
+
+    <form method="POST" action="/admin/auth" autocomplete="off">
+      <label for="admin-username">Username</label>
+      <input
+        type="text"
+        id="admin-username"
+        name="username"
+        required
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Administrator username"
+      />
+
+      <label for="admin-password">Password</label>
+      <input
+        type="password"
+        id="admin-password"
+        name="password"
+        required
+        autocomplete="current-password"
+        aria-label="Administrator password"
+      />
+
+      <button type="submit">Sign In</button>
+    </form>
+
+    <a href="/" class="back-link">← Return to RN DECORS</a>
+
+    <p class="notice">
+      This page is for authorised administrators only.<br />
+      Unauthorised access is prohibited.
+    </p>
+  </div>
+</body>
+</html>

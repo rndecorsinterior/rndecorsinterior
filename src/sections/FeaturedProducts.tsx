@@ -1,146 +1,191 @@
-import { useState } from 'react';
-import { MessageSquare, ArrowUpRight, CheckCircle2, Ruler, Tag } from 'lucide-react';
+import { useState, useMemo } from 'react';
+import {
+  Eye,
+  Filter,
+  ChevronDown,
+  ChevronUp,
+} from 'lucide-react';
 import { SectionHeading } from '../components/SectionHeading';
 import { PRODUCTS } from '../data/products';
 import type { Product } from '../types';
 import { getWhatsAppLink } from '../data/businessInfo';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 
 interface FeaturedProductsProps {
   onSelectProduct: (product: Product) => void;
   selectedCategoryFilter?: string | null;
   onClearCategoryFilter?: () => void;
+  searchQuery?: string;
 }
+
+// 4 Signature Architectural Specimens Featured on Homepage
+const FEATURED_IDS = [
+  '3d-wall-panel-3501',
+  'pu-stone-desert-sand',
+  'wpc-louver-23mm-kc2318',
+  'gliding-marble-gilded-3701',
+];
 
 export const FeaturedProducts = ({
   onSelectProduct,
   selectedCategoryFilter,
   onClearCategoryFilter,
+  searchQuery = '',
 }: FeaturedProductsProps) => {
-  const [activeFilter, setActiveFilter] = useState<string>('ALL');
+  const [showAllCatalogue, setShowAllCatalogue] = useState<boolean>(false);
+  const [activeCategory, setActiveCategory] = useState<string>('ALL');
 
-  const filterTabs = [
-    { label: 'All Products', value: 'ALL' },
-    { label: '3D Wall Panels', value: '3D_PANELS' },
-    { label: 'PU Stone', value: 'PU_STONE' },
-    { label: 'WPC & Moulds', value: 'WPC_PANELS' },
-    { label: 'Fluted Panels', value: 'FLUTED' },
-    { label: 'UV Marble & Gold-Foil', value: 'MARBLE' },
-    { label: 'Stone Veneer & 7D', value: 'VENEER_7D' },
-    { label: 'Texture & Charcoal', value: 'TEXTURE_CHARCOAL' },
-    { label: 'Mosaic & PVC', value: 'MOSAIC_PVC' },
-  ];
+  // Filter products based on search, category filter, and showAllCatalogue state
+  const isFiltering = Boolean(
+    (searchQuery && searchQuery.trim() !== '') ||
+    (selectedCategoryFilter && selectedCategoryFilter !== 'ALL') ||
+    activeCategory !== 'ALL'
+  );
 
-  const filteredProducts = PRODUCTS.filter((p) => {
-    if (selectedCategoryFilter && selectedCategoryFilter !== 'ALL') {
-      const catLower = p.category.toLowerCase().trim();
-      const filterLower = selectedCategoryFilter.toLowerCase().trim();
-      return catLower === filterLower || catLower.startsWith(filterLower) || filterLower.startsWith(catLower);
+  const displayedProducts = useMemo(() => {
+    let list = PRODUCTS;
+
+    // Search query
+    if (searchQuery && searchQuery.trim() !== '') {
+      const q = searchQuery.toLowerCase().trim();
+      list = list.filter(
+        (p) =>
+          p.name.toLowerCase().includes(q) ||
+          p.modelCode.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.shortDesc.toLowerCase().includes(q)
+      );
+      return list;
     }
-    if (activeFilter === 'ALL') return true;
-    if (activeFilter === '3D_PANELS') return p.category === '3D WALL PANELS';
-    if (activeFilter === 'PU_STONE') return p.category === 'PU STONE PANELS';
-    if (activeFilter === 'WPC_PANELS') return p.category === 'WPC PANELS & LOUVERS' || p.category === 'WPC DESIGNER MOULDS';
-    if (activeFilter === 'FLUTED') return p.category === 'FLUTED PANELS';
-    if (activeFilter === 'MARBLE') return p.category === 'UV MARBLE & GOLD-FOIL SHEETS';
-    if (activeFilter === 'VENEER_7D') return p.category === 'STONE VENEER SHEETS' || p.category === '7D DIGITAL SHEETS';
-    if (activeFilter === 'TEXTURE_CHARCOAL') return p.category === 'TEXTURE & WATER-RIPPLE SHEETS' || p.category === 'CHARCOAL PANELS & LOUVERS';
-    if (activeFilter === 'MOSAIC_PVC') return p.category === 'MOSAIC GLASS TILES' || p.category === 'PVC WALL PANELS';
-    return true;
-  });
+
+    // Selected category from parent
+    if (selectedCategoryFilter && selectedCategoryFilter !== 'ALL') {
+      const catLower = selectedCategoryFilter.toLowerCase().trim();
+      return list.filter(
+        (p) =>
+          p.category.toLowerCase() === catLower ||
+          p.category.toLowerCase().includes(catLower)
+      );
+    }
+
+    // In-section Category filter tab
+    if (activeCategory !== 'ALL') {
+      return list.filter((p) => p.category === activeCategory);
+    }
+
+    // Default Homepage State: Show strictly 4 featured specimens
+    if (!showAllCatalogue) {
+      return PRODUCTS.filter((p) => FEATURED_IDS.includes(p.id));
+    }
+
+    // Expanded catalogue: All 23 products
+    return PRODUCTS;
+  }, [searchQuery, selectedCategoryFilter, activeCategory, showAllCatalogue]);
+
+  // List of all 12 verified categories for filter tabs when expanded
+  const allCategories = useMemo(() => {
+    return Array.from(new Set(PRODUCTS.map((p) => p.category)));
+  }, []);
 
   return (
     <section
       id="products"
-      className="py-24 bg-[#17110D] relative border-t border-[#C9973E]/20"
+      className="py-16 sm:py-24 bg-[#F7F4EE] relative border-t border-[#E8E1D5]"
       aria-labelledby="products-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          badge="VERIFIED PRODUCT CATALOGUE"
-          title="Authentic Interior & Exterior"
-          titleHighlight="Decorative Materials"
-          subtitle="Explore genuine materials sourced directly from our physical showroom stock and authorized catalogues. Click any product to inspect exact model codes, dimensions, and finishes."
+          badge="CURATED SPECIMENS"
+          title="Featured Architectural"
+          titleHighlight="Specimens"
+          subtitle={
+            isFiltering || showAllCatalogue
+              ? `Displaying ${displayedProducts.length} verified products from our Sheohar showroom master catalogue.`
+              : 'A curated selection of our most distinctive decorative surfaces, tactile composites, and architectural profiles.'
+          }
         />
 
-        {/* Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
-          {selectedCategoryFilter && (
-            <div className="w-full flex items-center justify-center gap-2 text-xs mb-1">
-              <span className="text-[#E6C77A]">Showing Category: <strong>{selectedCategoryFilter}</strong></span>
+        {/* ── Active Filters Indicator ── */}
+        {(selectedCategoryFilter || searchQuery) && (
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 p-4 bg-[#FFFFFF] border border-[#E8E1D5] shadow-xs">
+            <div className="flex items-center gap-2 text-xs font-mono text-[#5C4E43]">
+              <Filter className="w-3.5 h-3.5 text-[#C49A58]" />
+              <span>Filtering by:</span>
+              <span className="text-[#171310] font-bold">
+                {selectedCategoryFilter || `Search: "${searchQuery}"`}
+              </span>
+              <span className="text-[#C49A58] font-semibold">({displayedProducts.length} results)</span>
+            </div>
+            {onClearCategoryFilter && (
               <button
                 type="button"
                 onClick={onClearCategoryFilter}
-                className="text-[#C9973E] hover:underline cursor-pointer font-semibold"
+                className="text-xs font-mono uppercase tracking-wider text-[#C49A58] hover:text-[#171310] underline underline-offset-4 cursor-pointer font-bold"
               >
-                ✕ Show All
+                Reset Filter
               </button>
-            </div>
-          )}
-          {filterTabs.map((tab) => (
+            )}
+          </div>
+        )}
+
+        {/* ── Category Filter Tabs when viewing all 23 products ── */}
+        {(showAllCatalogue || isFiltering) && (
+          <div className="mt-8 flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
             <button
-              key={tab.value}
               type="button"
-              onClick={() => {
-                if (onClearCategoryFilter) onClearCategoryFilter();
-                setActiveFilter(tab.value);
-              }}
-              className={`px-4 py-2 text-[11px] uppercase tracking-wider font-bold transition-all duration-200 cursor-pointer ${
-                activeFilter === tab.value && !selectedCategoryFilter
-                  ? 'bg-gradient-to-r from-[#C9973E] to-[#E6C77A] text-[#17110D] shadow-md'
-                  : 'bg-[#221813] text-[#F5F0E6]/70 hover:text-[#E6C77A] border border-[#C9973E]/30 hover:border-[#C9973E]'
+              onClick={() => setActiveCategory('ALL')}
+              className={`px-4 py-2 text-xs font-mono tracking-wider whitespace-nowrap transition-colors cursor-pointer ${
+                activeCategory === 'ALL'
+                  ? 'btn-gold-primary font-bold shadow-xs'
+                  : 'bg-[#FFFFFF] border border-[#E8E1D5] text-[#5C4E43] hover:text-[#171310]'
               }`}
             >
-              {tab.label}
+              All 23 Products
             </button>
-          ))}
-        </div>
-
-        {/* Products Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-          {filteredProducts.map((product) => (
-            <div
-              key={product.id}
-              className="group flex flex-col bg-[#221813] border border-[#C9973E]/35 hover:border-[#E6C77A] transition-all duration-300 hover:shadow-[0_12px_40px_rgba(0,0,0,0.7)] overflow-hidden"
-            >
-              {/* Product Visual */}
-              <div
-                onClick={() => onSelectProduct(product)}
-                className="relative overflow-hidden bg-[#17110D] cursor-pointer"
-                style={{ aspectRatio: '16/10' }}
+            {allCategories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCategory(cat)}
+                className={`px-3.5 py-2 text-xs font-mono tracking-wider whitespace-nowrap transition-colors cursor-pointer ${
+                  activeCategory === cat
+                    ? 'btn-gold-primary font-bold shadow-xs'
+                    : 'bg-[#FFFFFF] border border-[#E8E1D5] text-[#5C4E43] hover:text-[#171310]'
+                }`}
               >
+                {cat}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* ── Product Grid: 4 Columns (Desktop) / 2 Columns (Tablet & Mobile) ── */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
+          {displayedProducts.map((product) => (
+            <article
+              key={product.id}
+              className="group bg-[#FFFFFF] border border-[#E8E1D5] hover:border-[#C49A58] hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+            >
+              {/* Image Container with prominent photography space */}
+              <div className="relative aspect-[4/3] sm:aspect-square sm:max-h-[290px] w-full bg-[#FAF8F5] border-b border-[#E8E1D5] overflow-hidden flex items-center justify-center p-4">
                 <img
                   src={product.image}
-                  alt={`${product.name} — RN DECORS Sheohar`}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                  alt={product.name}
+                  className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#221813] via-transparent to-transparent opacity-90" />
 
-                {/* Category & Brand Badge */}
-                <div className="absolute top-3 left-3 flex flex-col gap-1.5 items-start">
-                  <span className="px-2.5 py-0.5 bg-[#17110D]/95 border border-[#C9973E]/55 text-[10px] font-bold uppercase tracking-wider text-[#E6C77A]">
+                {/* Model Code Top-Right Badge */}
+                <div className="absolute top-2.5 right-2.5 bg-[#FFFFFF]/98 border border-[#E8E1D5] px-2.5 py-0.5 shadow-2xs">
+                  <span className="text-[10px] font-mono tracking-wider text-[#C49A58] font-bold">
+                    {product.modelCode.replace(/^Model:\s*/i, '')}
+                  </span>
+                </div>
+
+                {/* Category Top-Left Badge */}
+                <div className="absolute top-2.5 left-2.5 bg-[#FFFFFF]/98 border border-[#E8E1D5] px-2.5 py-0.5 max-w-[55%] shadow-2xs">
+                  <span className="text-[9px] font-mono tracking-wider text-[#7A6E63] uppercase truncate block font-semibold">
                     {product.category}
-                  </span>
-                  {product.realPhotoUrl && (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#17110D]/95 border border-emerald-500/50 text-[9px] font-bold uppercase tracking-wider text-emerald-400">
-                      <CheckCircle2 className="w-2.5 h-2.5" />
-                      Showroom Verified
-                    </span>
-                  )}
-                </div>
-
-                {/* Model Code Top Right */}
-                <div className="absolute top-3 right-3">
-                  <span className="px-2 py-0.5 bg-[#17110D]/90 border border-white/20 text-[10px] font-mono font-bold text-[#F5F0E6]">
-                    {product.modelCode.split('/')[0]}
-                  </span>
-                </div>
-
-                {/* Inspect Overlay */}
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40">
-                  <span className="px-4 py-2 bg-[#17110D]/95 border border-[#E6C77A] text-xs uppercase tracking-wider text-[#E6C77A] font-bold flex items-center gap-1.5 shadow-xl">
-                    <span>Inspect Specifications</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
               </div>
@@ -148,76 +193,70 @@ export const FeaturedProducts = ({
               {/* Card Body */}
               <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                 <div>
-                  <div className="flex items-center justify-between text-[11px] text-[#C9973E] font-medium mb-1">
-                    <span className="flex items-center gap-1">
-                      <Tag className="w-3 h-3" />
-                      {product.brand}
-                    </span>
-                    <span className="flex items-center gap-1 text-[#F5F0E6]/60">
-                      <Ruler className="w-3 h-3 text-[#C9973E]" />
-                      {product.dimensions.split('(')[0].trim()}
-                    </span>
-                  </div>
-
                   <h3
-                    onClick={() => onSelectProduct(product)}
-                    className="font-serif text-lg font-bold text-[#F5F0E6] group-hover:text-[#E6C77A] transition-colors cursor-pointer leading-snug line-clamp-2"
+                    className="font-serif text-base sm:text-lg font-semibold text-[#171310] group-hover:text-[#C49A58] transition-colors leading-snug line-clamp-2"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     {product.name}
                   </h3>
-
-                  <p className="mt-2 text-[12.5px] text-[#F5F0E6]/72 leading-relaxed line-clamp-2">
+                  <p className="text-xs text-[#5C4E43] font-sans mt-2 line-clamp-2 leading-relaxed">
                     {product.shortDesc}
                   </p>
-
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {product.applications.slice(0, 2).map((app) => (
-                      <span key={app} className="text-[10px] px-2 py-0.5 bg-[#17110D] text-[#ECE4D4]/80 border border-white/5 truncate max-w-[170px]">
-                        {app}
-                      </span>
-                    ))}
-                  </div>
                 </div>
 
-                <div className="border-t border-[#2B1A12] pt-4 space-y-3">
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-[#C9973E] font-semibold uppercase tracking-wide">
-                      Model: <span className="text-[#F5F0E6] font-mono">{product.modelCode}</span>
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => onSelectProduct(product)}
-                      className="text-[#E6C77A] font-bold hover:underline cursor-pointer flex items-center gap-1"
-                    >
-                      <span>View Details</span>
-                      <ArrowUpRight className="w-3 h-3" />
-                    </button>
-                  </div>
+                {/* Specifications Strip */}
+                <div className="pt-3 border-t border-[#E8E1D5] flex items-center justify-between text-[11px] font-mono text-[#7A6E63]">
+                  <span className="font-semibold text-[#7A6E63]">{product.brand}</span>
+                  <span className="truncate max-w-[55%] text-right font-medium text-[#171310]">{product.dimensions}</span>
+                </div>
 
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => onSelectProduct(product)}
-                      className="py-2 bg-[#17110D] hover:bg-[#2B1A12] text-[#F5F0E6] hover:text-[#E6C77A] border border-[#C9973E]/40 text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
-                    >
-                      Specs & Views
-                    </button>
+                {/* Card Actions: View Details (Shining Golden Sheen) + DARK GREEN WhatsApp Enquire Action */}
+                <div className="grid grid-cols-2 gap-2.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => onSelectProduct(product)}
+                    className="w-full py-2.5 px-2 btn-gold-secondary text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-2xs"
+                    aria-label={`View details of ${product.name}`}
+                  >
+                    <Eye className="w-3.5 h-3.5 text-[#F5D99A]" />
+                    <span className="text-[#F5D99A]">Details</span>
+                  </button>
 
-                    <a
-                      href={getWhatsAppLink(`${product.name} (Code: ${product.modelCode})`)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="py-2 bg-[#25D366] hover:bg-[#20ba59] text-white text-[11px] font-bold tracking-wider uppercase transition-colors text-center flex items-center justify-center gap-1.5"
-                    >
-                      <MessageSquare className="w-3.5 h-3.5 fill-current" />
-                      <span>WhatsApp</span>
-                    </a>
-                  </div>
+                  {/* Strictly DARK GREEN with white text and white WhatsApp icon */}
+                  <a
+                    href={getWhatsAppLink(`${product.name} (Model: ${product.modelCode})`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-2.5 px-2 bg-[#1E6B42] hover:bg-[#165534] text-white text-xs font-semibold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-2xs"
+                    aria-label={`Enquire about ${product.name} on WhatsApp`}
+                  >
+                    <WhatsAppIcon className="w-3.5 h-3.5 text-white fill-current" />
+                    <span>Enquire</span>
+                  </a>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
+        </div>
+
+        {/* ── View All 23 Products Toggle Button ── */}
+        <div className="mt-12 text-center">
+          <button
+            type="button"
+            onClick={() => setShowAllCatalogue(!showAllCatalogue)}
+            className="inline-flex items-center gap-3 px-8 py-4 btn-gold-secondary hover:bg-[#171310] transition-all duration-300 font-mono text-xs uppercase tracking-[0.2em] cursor-pointer group"
+          >
+            <span className="text-[#F5D99A] group-hover:text-[#FFFFFF] font-bold transition-colors">
+              {showAllCatalogue
+                ? 'Show 4 Signature Specimens Only'
+                : 'View All 23 Verified Products'}
+            </span>
+            {showAllCatalogue ? (
+              <ChevronUp className="w-4 h-4 text-[#F5D99A] group-hover:text-[#FFFFFF] transition-colors" />
+            ) : (
+              <ChevronDown className="w-4 h-4 text-[#F5D99A] group-hover:text-[#FFFFFF] transition-colors group-hover:translate-y-0.5" />
+            )}
+          </button>
         </div>
       </div>
     </section>

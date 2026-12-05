@@ -1,164 +1,275 @@
 import { useState, useEffect } from 'react';
-import { Phone, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Phone, Menu, X } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { BUSINESS_INFO } from '../data/businessInfo';
 import { BrandLogo } from './BrandLogo';
 
-export const Navbar = () => {
+interface NavbarProps {
+  currentRoute?: 'home' | 'shop' | 'about' | 'contact' | 'gallery' | 'services';
+  onNavigateHome?: (sectionId?: string) => void;
+  onNavigateShop?: () => void;
+  onNavigateAbout?: () => void;
+  onNavigateContact?: () => void;
+  onNavigateGallery?: () => void;
+  onNavigateServices?: () => void;
+}
+
+export const Navbar = ({
+  currentRoute = 'home',
+  onNavigateHome,
+  onNavigateShop,
+  onNavigateAbout,
+  onNavigateContact,
+  onNavigateGallery,
+  onNavigateServices,
+}: NavbarProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
+      setIsScrolled(window.scrollY > 20);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
+  // Lock body scroll when mobile menu is open & close on Escape
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => { document.body.style.overflow = ''; };
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [mobileMenuOpen]);
 
-  const navLinks = [
-    { label: 'Home', href: '#home' },
-    { label: 'About', href: '#about' },
-    { label: 'Categories', href: '#categories' },
-    { label: 'Products', href: '#products' },
-    { label: 'Gallery', href: '#gallery' },
-    { label: 'Materials', href: '#materials' },
-    { label: 'Contact', href: '#contact' },
+  // Centered desktop navigation links
+  const navLinks: Array<{
+    label: string;
+    href: string;
+    sectionId?: string;
+    isShop?: boolean;
+    isAbout?: boolean;
+    isContact?: boolean;
+    isGallery?: boolean;
+    isServices?: boolean;
+  }> = [
+    { label: 'Collections', href: '/#categories', sectionId: 'categories' },
+    { label: 'Shop', href: '/shop', isShop: true },
+    { label: 'Services', href: '/services', isServices: true },
+    { label: 'Featured Products', href: '/#products', sectionId: 'products' },
+    { label: 'Materials', href: '/#materials', sectionId: 'materials' },
+    { label: 'Why RN Decors', href: '/#why-choose-us', sectionId: 'why-choose-us' },
+    { label: 'Showroom Gallery', href: '/gallery', isGallery: true },
+    { label: 'About', href: '/about', isAbout: true },
+    { label: 'Contact', href: '/contact', isContact: true },
   ];
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    link: {
+      href: string;
+      sectionId?: string;
+      isShop?: boolean;
+      isAbout?: boolean;
+      isContact?: boolean;
+      isGallery?: boolean;
+      isServices?: boolean;
+    }
+  ) => {
+    if (link.isShop && onNavigateShop) {
+      e.preventDefault();
+      onNavigateShop();
+      setMobileMenuOpen(false);
+      return;
+    }
+    if (link.isServices && onNavigateServices) {
+      e.preventDefault();
+      onNavigateServices();
+      setMobileMenuOpen(false);
+      return;
+    }
+    if (link.isAbout && onNavigateAbout) {
+      e.preventDefault();
+      onNavigateAbout();
+      setMobileMenuOpen(false);
+      return;
+    }
+    if (link.isContact && onNavigateContact) {
+      e.preventDefault();
+      onNavigateContact();
+      setMobileMenuOpen(false);
+      return;
+    }
+    if (link.isGallery && onNavigateGallery) {
+      e.preventDefault();
+      onNavigateGallery();
+      setMobileMenuOpen(false);
+      return;
+    }
+    if (link.sectionId && onNavigateHome) {
+      e.preventDefault();
+      onNavigateHome(link.sectionId);
+      setMobileMenuOpen(false);
+    }
+  };
 
   return (
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'bg-[#17110D]/97 backdrop-blur-lg border-b border-[#C9973E]/25 shadow-2xl shadow-black/60 py-3'
-            : 'bg-gradient-to-b from-[#17110D]/90 via-[#17110D]/50 to-transparent py-5 sm:py-6'
+            ? 'bg-[#FAF8F5]/98 backdrop-blur-md border-b border-[#E8E1D5] shadow-xs py-2.5 sm:py-3'
+            : 'bg-[#FAF8F5]/95 backdrop-blur-sm border-b border-[#E8E1D5]/70 py-2.5 sm:py-4'
         }`}
+        style={{ paddingTop: 'max(0.625rem, env(safe-area-inset-top))' }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-4">
 
-            {/* ── Brand Logo ── */}
+            {/* ── Left: Authentic RN DECORS Logo ── */}
             <a
-              href="#home"
-              className="group flex items-center focus:outline-none"
-              aria-label="RN DECORS - Home"
+              href="/#home"
+              onClick={(e) => {
+                if (onNavigateHome) {
+                  e.preventDefault();
+                  onNavigateHome();
+                }
+              }}
+              className="group flex items-center shrink-0 focus:outline-none"
+              aria-label="RN DECORS - Design Your Dream Into Reality"
             >
               <BrandLogo size="md" />
             </a>
 
-            {/* ── Desktop Navigation ── */}
-            <nav className="hidden lg:flex items-center gap-7 xl:gap-8">
-              {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className="text-[13px] font-sans tracking-wide text-[#F5F0E6]/80 hover:text-[#E6C77A] transition-colors duration-200 relative py-1 group"
-                >
-                  {link.label}
-                  <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#C9973E] transition-all duration-300 group-hover:w-full" />
-                </a>
-              ))}
+            {/* ── Right: Desktop Navigation Links (visible on lg: 1024px+) ── */}
+            <nav className="hidden lg:flex items-center gap-3.5 xl:gap-5 2xl:gap-6 justify-end flex-1 min-w-0" aria-label="Main Navigation">
+              {navLinks.map((link) => {
+                const isActive = Boolean(
+                  (link.isShop && currentRoute === 'shop') ||
+                    (link.isServices && currentRoute === 'services') ||
+                    (link.isAbout && currentRoute === 'about') ||
+                    (link.isContact && currentRoute === 'contact') ||
+                    (link.isGallery && currentRoute === 'gallery')
+                );
+                return (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link)}
+                    className={`text-[10px] xl:text-[11px] uppercase tracking-[0.1em] xl:tracking-[0.12em] font-semibold transition-colors duration-200 relative py-1 group whitespace-nowrap ${
+                      isActive
+                        ? 'text-[#C49A58]'
+                        : 'text-[#4A3E36] hover:text-[#C49A58]'
+                    }`}
+                  >
+                    {link.label}
+                    <span
+                      className={`absolute bottom-0 left-0 h-[1.5px] bg-[#C49A58] transition-all duration-300 ${
+                        isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                      }`}
+                    />
+                  </a>
+                );
+              })}
             </nav>
 
-            {/* ── Desktop CTA ── */}
-            <a
-              href={`tel:${BUSINESS_INFO.phone}`}
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 border border-[#C9973E] bg-[#2B1A12]/60 hover:bg-[#C9973E] text-[#E6C77A] hover:text-[#17110D] text-xs font-bold tracking-widest uppercase transition-all duration-300 hover:shadow-[0_0_18px_rgba(201,151,62,0.3)] shrink-0"
-              aria-label="Call RN DECORS showroom"
-            >
-              <Phone className="w-3.5 h-3.5" />
-              <span>CALL US</span>
-            </a>
-
-            {/* ── Mobile Buttons ── */}
-            <div className="flex items-center gap-2 lg:hidden">
-              <a
-                href={`tel:${BUSINESS_INFO.phone}`}
-                className="p-2.5 border border-[#C9973E]/50 text-[#E6C77A] bg-[#2B1A12]/70 sm:hidden"
-                aria-label="Call RN DECORS"
-              >
-                <Phone className="w-4 h-4" />
-              </a>
+            {/* ── Mobile Menu Toggle (lg:hidden) ── */}
+            <div className="flex items-center lg:hidden shrink-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2.5 text-[#F5F0E6] hover:text-[#E6C77A] border border-[#C9973E]/30 bg-[#2B1A12]/60 focus:outline-none transition-colors"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#171310] hover:text-[#C49A58] border border-[#E8E1D5] bg-[#FFFFFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C49A58] transition-colors cursor-pointer"
                 aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={mobileMenuOpen}
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
             </div>
+
           </div>
         </div>
       </header>
 
-      {/* ── Mobile Drawer Overlay ── */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden" aria-modal="true" role="dialog">
-          <div
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
-            onClick={() => setMobileMenuOpen(false)}
-          />
-          <div className="fixed top-0 right-0 bottom-0 w-[82%] max-w-[340px] bg-[#17110D] border-l border-[#C9973E]/30 flex flex-col z-50">
-            {/* Drawer Header */}
-            <div className="flex items-center justify-between px-6 py-5 border-b border-[#C9973E]/20">
-              <BrandLogo size="sm" />
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2 text-[#F5F0E6]/70 hover:text-[#E6C77A] transition-colors"
-                aria-label="Close menu"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+      {/* ── Mobile Fullscreen Architectural Drawer ── */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-40 bg-[#FAF8F5] lg:hidden flex flex-col justify-between pt-24 pb-8 px-6 overflow-y-auto"
+          >
+            {/* Top decorative hairline */}
+            <div className="absolute top-20 left-6 right-6 h-px bg-gradient-to-r from-[#C49A58]/50 via-[#E8E1D5] to-transparent" />
 
-            {/* Drawer Nav Links */}
-            <nav className="flex-1 overflow-y-auto px-6 py-4">
-              <ul className="space-y-1">
-                {navLinks.map((link) => (
-                  <li key={link.label}>
+            <div className="space-y-6 pt-4">
+              <div className="text-[10px] uppercase tracking-[0.25em] text-[#C49A58] font-mono font-bold">
+                Showroom Navigation
+              </div>
+
+              <nav className="flex flex-col space-y-3">
+                {navLinks.map((link, idx) => {
+                  const isActive = Boolean(
+                    (link.isShop && currentRoute === 'shop') ||
+                      (link.isServices && currentRoute === 'services') ||
+                      (link.isAbout && currentRoute === 'about') ||
+                      (link.isContact && currentRoute === 'contact') ||
+                      (link.isGallery && currentRoute === 'gallery')
+                  );
+                  return (
                     <a
+                      key={link.label}
                       href={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center justify-between py-3 px-2 text-base font-serif text-[#F5F0E6] hover:text-[#E6C77A] border-b border-white/5 transition-colors group"
+                      onClick={(e) => handleNavClick(e, link)}
+                      className={`flex items-center justify-between py-3 px-2 text-lg font-serif border-b border-[#E8E1D5] transition-colors ${
+                        isActive
+                          ? 'text-[#C49A58] font-semibold border-l-2 border-l-[#C49A58] pl-3 bg-[#FFFFFF]/70'
+                          : 'text-[#171310] hover:text-[#C49A58]'
+                      }`}
+                      style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                     >
                       <span>{link.label}</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#C9973E]/50 group-hover:text-[#C9973E] transition-colors" />
+                      <span className="text-xs font-mono text-[#7A6E63] font-bold">0{idx + 1}</span>
                     </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            {/* Drawer Footer CTAs */}
-            <div className="px-6 py-5 border-t border-[#C9973E]/20 space-y-3">
-              <a
-                href={`tel:${BUSINESS_INFO.phone}`}
-                className="w-full flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-[#C9973E] to-[#E6C77A] text-[#17110D] font-bold text-sm tracking-wide uppercase shadow-lg"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <Phone className="w-4 h-4" />
-                <span>CALL US</span>
-              </a>
-              <p className="text-center text-[11px] text-[#F5F0E6]/50">
-                {BUSINESS_INFO.address.city}, {BUSINESS_INFO.address.state} — {BUSINESS_INFO.businessType}
-              </p>
+                  );
+                })}
+              </nav>
             </div>
-          </div>
-        </div>
-      )}
+
+            {/* Mobile Drawer Bottom Information & Actions */}
+            <div className="pt-8 space-y-4 border-t border-[#E8E1D5]">
+              <div className="space-y-1">
+                <div className="text-xs font-serif text-[#171310] font-semibold">
+                  RN DECORS · Sheohar
+                </div>
+                <div className="text-[11px] text-[#5C4E43] leading-relaxed">
+                  Near New Bus Stand, Ward No. 2, Sheohar, Bihar – 843329
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <a
+                  href={`tel:${BUSINESS_INFO.phone}`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-center gap-2 w-full py-3.5 btn-gold-primary font-extrabold text-xs tracking-wider uppercase"
+                  aria-label="Call RN DECORS showroom"
+                >
+                  <Phone className="w-3.5 h-3.5" />
+                  <span>CALL US</span>
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };

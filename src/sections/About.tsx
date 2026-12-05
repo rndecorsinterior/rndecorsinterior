@@ -1,166 +1,145 @@
-import { Layers, Palette, Users, ShieldCheck, MapPin } from 'lucide-react';
+import { MapPin, User, ShieldCheck, ArrowRight } from 'lucide-react';
 import { SectionHeading } from '../components/SectionHeading';
 import { BUSINESS_INFO } from '../data/businessInfo';
 
 export const About = () => {
-  const materialsList = [
-    'PVC Panels',
-    'WPC Panels',
-    'Charcoal Panels',
-    'Louvers',
+  // All 16 verified business-card offerings preserved in full
+  const businessOfferings = [
+    'PVC Wall Panels',
+    'WPC Wall Panels',
+    'Charcoal Louvers',
     'Fluted Panels',
     'UV Marble Sheets',
-    'PU Stone',
+    'PU Stone Panels',
     'Acrylic Sheets',
-    'Flooring Materials',
+    'Exterior Louvers',
     'Soffit Panels',
-    'Wallpaper',
-    'Mosaic & PVC Tiles',
-  ];
-
-  const highlightCards = [
-    {
-      title: 'Premium Quality',
-      desc: 'Carefully sourced decorative surfaces built for durability, moisture resistance, and architectural finesse.',
-      icon: ShieldCheck,
-    },
-    {
-      title: 'Modern Designs',
-      desc: 'Contemporary textures from fluted slats to high-gloss marble and natural mountain stone reliefs.',
-      icon: Palette,
-    },
-    {
-      title: 'Wide Product Range',
-      desc: 'Complete interior and exterior material coverage under one roof for comprehensive space transformations.',
-      icon: Layers,
-    },
-    {
-      title: 'Customer Focused',
-      desc: 'Direct personalized guidance from Proprietor Rahul Kumar for homes, offices, and commercial projects.',
-      icon: Users,
-    },
+    'LVT Vinyl Flooring',
+    'Laminate Wooden Flooring',
+    'Decorative Wallpaper',
+    'Mosaic Glass Tiles',
+    '3D Sculptured Panels',
+    'Stone Veneer Sheets',
+    '7D Digital Sheets',
   ];
 
   return (
     <section
       id="about"
-      className="py-24 bg-[#17110D] relative border-t border-[#C9973E]/20"
+      className="py-16 sm:py-24 bg-[#FAF8F5] relative border-t border-[#E8E1D5]"
       aria-labelledby="about-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          badge="ABOUT RN DECORS"
-          title="Design Your Dream"
-          titleHighlight="Into Reality"
-          subtitle="Your trusted destination for cutting-edge interior and exterior wall panel materials in Sheohar, Bihar."
+          badge="STUDIO INTRODUCTION"
+          title="About"
+          titleHighlight="RN DECORS"
+          subtitle="Specialized architectural surface studio showroom in Sheohar, Bihar."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left: Image */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative p-2.5 bg-[#221813] border border-[#C9973E]/45 shadow-2xl">
-              {/* Corner Accents */}
-              <div className="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-[#C9973E]" />
-              <div className="absolute -top-2 -right-2 w-4 h-4 border-t-2 border-r-2 border-[#C9973E]" />
-              <div className="absolute -bottom-2 -left-2 w-4 h-4 border-b-2 border-l-2 border-[#C9973E]" />
-              <div className="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-[#C9973E]" />
+        {/* ── Compact Editorial 2-Column Grid ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mt-12">
 
-              <div className="relative overflow-hidden" style={{ aspectRatio: '4/5' }}>
-                <img
-                  src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80"
-                  alt="RN DECORS showroom interior materials showcase"
-                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#17110D] via-transparent to-black/10" />
+          {/* Left Column: Business Information & Narrative (7 cols) */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="bg-[#FFFFFF] border border-[#E8E1D5] p-7 sm:p-9 space-y-6 shadow-sm">
+              <div className="flex items-center gap-2 text-xs font-mono text-[#C49A58] uppercase tracking-widest font-bold">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C49A58]" />
+                <span>Verified Business Establishment</span>
+              </div>
 
-                <div className="absolute bottom-4 left-4 right-4 p-4 bg-[#17110D]/95 border border-[#C9973E]/40">
-                  <div className="text-[11px] uppercase tracking-widest text-[#C9973E] font-medium">
-                    Showroom & Supply
-                  </div>
-                  <div className="font-serif text-xl font-bold text-[#F5F0E6] mt-0.5">RN DECORS</div>
-                  <div className="text-xs text-[#ECE4D4]/90 mt-1.5 flex items-start gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#C9973E] shrink-0 mt-0.5" />
-                    <span>Near New Bus Stand, Ward No. 2, Sheohar, Bihar</span>
-                  </div>
+              <h3
+                className="font-serif text-2xl sm:text-3xl font-semibold text-[#171310]"
+                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+              >
+                {BUSINESS_INFO.name}
+              </h3>
+
+              <p className="text-sm text-[#5C4E43] font-sans leading-relaxed">
+                RN DECORS is a dedicated architectural materials showroom located in Sheohar, Bihar, led by Proprietor <strong className="text-[#171310] font-bold">Rahul Kumar</strong>. We supply refined interior and exterior wall panel systems — including sculpted 3D polymer slabs, high-relief PU mountain stone, wood-plastic composite louvers, and liquid-gold UV marble sheets.
+              </p>
+
+              <p className="text-sm text-[#5C4E43] font-sans leading-relaxed">
+                Our physical showroom provides clients, architects, and contractors the ability to inspect true material thickness, tactile textures, and interlocking profiles before placement of custom trade or residential orders.
+              </p>
+
+              {/* Verified Metadata Strip */}
+              <div className="pt-5 border-t border-[#E8E1D5] grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
+                <div>
+                  <span className="text-[10px] uppercase text-[#7A6E63] block font-bold">Proprietor</span>
+                  <span className="text-[#171310] font-bold flex items-center gap-1.5 mt-1">
+                    <User className="w-3.5 h-3.5 text-[#C49A58]" />
+                    {BUSINESS_INFO.owner.name}
+                  </span>
                 </div>
+
+                <div>
+                  <span className="text-[10px] uppercase text-[#7A6E63] block font-bold">Location</span>
+                  <span className="text-[#171310] font-semibold flex items-center gap-1.5 mt-1">
+                    <MapPin className="w-3.5 h-3.5 text-[#C49A58]" />
+                    Sheohar, Bihar
+                  </span>
+                </div>
+
+                <div>
+                  <span className="text-[10px] uppercase text-[#7A6E63] block font-bold">Tax ID</span>
+                  <span className="text-[#C49A58] font-bold flex items-center gap-1.5 mt-1">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    {BUSINESS_INFO.gstin}
+                  </span>
+                </div>
+              </div>
+
+              {/* Consultation Link */}
+              <div className="pt-2">
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[#C49A58] hover:text-[#171310] font-bold transition-colors"
+                >
+                  <span>Connect with Rahul Kumar</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
           </div>
 
-          {/* Right: Content */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="space-y-4 text-[#F5F0E6]/85 font-sans leading-relaxed text-[15px]">
-              <p>
-                <strong
-                  className="text-[#E6C77A] text-lg"
+          {/* Right Column: All 16 Verified Business Offerings (5 cols) */}
+          <div className="lg:col-span-5">
+            <div className="bg-[#FFFFFF] border border-[#E8E1D5] p-7 sm:p-9 space-y-5 shadow-sm">
+              <div className="border-b border-[#E8E1D5] pb-4">
+                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#C49A58] block font-bold">
+                  Original Catalogue Scope
+                </span>
+                <h4
+                  className="font-serif text-lg font-semibold text-[#171310] mt-1"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
-                  RN DECORS
-                </strong>{' '}
-                is an established supplier of modern interior and exterior decorative materials based in Sheohar, Bihar. Founded with a vision to bring high-end architectural wall solutions to homes, offices, and commercial establishments, we help translate visionary designs into tangible, lasting reality.
-              </p>
-              <p>
-                Whether you are redesigning a living room TV wall, renovating a corporate office, or constructing a striking all-weather commercial facade, RN DECORS provides top-tier decorative paneling engineered for long-term aesthetic beauty and structural durability.
-              </p>
-            </div>
+                  16 Business Offerings
+                </h4>
+                <p className="text-xs text-[#5C4E43] mt-1.5 font-sans leading-relaxed">
+                  All sixteen original business-card materials and surface installation services.
+                </p>
+              </div>
 
-            {/* Materials Grid */}
-            <div>
-              <h3 className="text-[11px] uppercase tracking-[0.2em] text-[#C9973E] font-semibold mb-3">
-                Comprehensive Decorative Materials We Supply:
-              </h3>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {materialsList.map((item) => (
+              {/* 16 Offerings Compact Grid */}
+              <div className="grid grid-cols-2 gap-2.5 pt-1">
+                {businessOfferings.map((offering, idx) => (
                   <div
-                    key={item}
-                    className="flex items-center gap-2 p-2.5 bg-[#221813] border border-[#C9973E]/20 hover:border-[#C9973E]/60 transition-colors duration-200"
+                    key={offering}
+                    className="p-3 bg-[#FAF8F5] border border-[#E8E1D5] hover:border-[#C49A58] transition-colors flex items-center gap-2.5"
                   >
-                    <span className="w-1.5 h-1.5 bg-[#C9973E] rotate-45 shrink-0" />
-                    <span className="text-xs text-[#F5F0E6] font-medium leading-tight">{item}</span>
+                    <span className="text-[9px] font-mono text-[#C49A58] font-bold">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="text-xs text-[#171310] font-sans truncate font-medium">
+                      {offering}
+                    </span>
                   </div>
                 ))}
               </div>
             </div>
-
-            {/* Highlight Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {highlightCards.map((card) => {
-                const IconComponent = card.icon;
-                return (
-                  <div
-                    key={card.title}
-                    className="p-4 bg-[#2B1A12]/40 border border-[#C9973E]/25 hover:border-[#E6C77A]/55 transition-all duration-300 group"
-                  >
-                    <div className="flex items-center gap-2.5 mb-2">
-                      <div className="w-7 h-7 bg-[#2B1A12] border border-[#C9973E]/50 flex items-center justify-center text-[#E6C77A] group-hover:bg-[#C9973E]/20 transition-colors">
-                        <IconComponent className="w-3.5 h-3.5" />
-                      </div>
-                      <h4 className="font-serif text-[15px] font-semibold text-[#E6C77A]">{card.title}</h4>
-                    </div>
-                    <p className="text-xs text-[#F5F0E6]/70 leading-relaxed">{card.desc}</p>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Proprietor Note */}
-            <div className="p-4 bg-[#221813] border-l-2 border-[#C9973E] flex items-center justify-between flex-wrap gap-3">
-              <div>
-                <span className="text-[11px] uppercase tracking-wider text-[#C9973E] block">Proprietorship</span>
-                <span
-                  className="text-lg font-bold text-[#F5F0E6]"
-                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                >
-                  {BUSINESS_INFO.owner.name}
-                </span>
-                <span className="text-xs text-[#F5F0E6]/60 ml-2">({BUSINESS_INFO.owner.designation})</span>
-              </div>
-              <div className="text-xs text-[#F5F0E6]/70 font-mono">
-                GSTIN: <span className="text-[#E6C77A]">{BUSINESS_INFO.gstin}</span>
-              </div>
-            </div>
           </div>
+
         </div>
       </div>
     </section>

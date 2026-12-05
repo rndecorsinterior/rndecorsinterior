@@ -33,3 +33,14 @@ RN DECORS _ Interior & Exterior Wall Panels in Sheohar_files/
 
 # Scratch scripts
 check_all_photos.py
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Temporary QA & image-cleaning scripts/outputs
+check_dom.mjs
+redesign_qa.mjs
+run_qa_suite.mjs
+scripts/
