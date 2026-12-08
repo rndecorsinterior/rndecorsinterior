@@ -23,6 +23,7 @@ interface ShopPageProps {
   onNavigateHome: (sectionId?: string) => void;
   initialCategory?: string | null;
   initialSearch?: string;
+  onActiveCategoryChange?: (categoryName: string | null) => void;
 }
 
 type SortOption = 'featured' | 'name-asc' | 'name-desc' | 'model-asc' | 'category-asc';
@@ -100,6 +101,7 @@ export const ShopPage = ({
   onNavigateHome,
   initialCategory = null,
   initialSearch = '',
+  onActiveCategoryChange,
 }: ShopPageProps) => {
   const [searchQuery, setSearchQuery] = useState<string>(initialSearch);
   const [selectedCategories, setSelectedCategories] = useState<string[]>(() => {
@@ -118,6 +120,12 @@ export const ShopPage = ({
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [gridCols, setGridCols] = useState<2 | 3>(3);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState<boolean>(false);
+
+  // Notify parent of single active category for dynamic SEO title/canonical
+  useEffect(() => {
+    if (!onActiveCategoryChange) return;
+    onActiveCategoryChange(selectedCategories.length === 1 ? selectedCategories[0] : null);
+  }, [selectedCategories, onActiveCategoryChange]);
 
   // Lock body scroll when mobile filter drawer is open
   useEffect(() => {

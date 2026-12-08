@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from 'react';
+import { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './sections/Hero';
 import { ProductCategories } from './sections/ProductCategories';
@@ -15,6 +15,8 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { ProductModal } from './components/ProductModal';
 import { GalleryLightbox } from './components/GalleryLightbox';
 import { PRODUCTS } from './data/products';
+import { CATEGORIES } from './data/categories';
+import { useDocumentSeo } from './utils/seo';
 import type { Product, GalleryItem } from './types';
 
 const AdminLogin = lazy(() => import('./components/AdminLogin').then((m) => ({ default: m.AdminLogin })));
@@ -76,6 +78,7 @@ export function App() {
   const [productNavList, setProductNavList] = useState<Product[]>(PRODUCTS);
   const [selectedGalleryItem, setSelectedGalleryItem] = useState<GalleryItem | null>(null);
   const [activeCategoryFilter, setActiveCategoryFilter] = useState<string | null>(null);
+  const [shopActiveCategory, setShopActiveCategory] = useState<string | null>(shopInitialCategory);
 
   // Sync route on browser navigation
   useEffect(() => {
@@ -128,6 +131,7 @@ export function App() {
       : '/shop';
     window.history.pushState({}, '', url);
     setShopInitialCategory(categoryName ?? null);
+    setShopActiveCategory(categoryName ?? null);
     setRoute('shop');
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
@@ -155,6 +159,116 @@ export function App() {
     setRoute('services');
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
+
+  const seoConfig = useMemo(() => {
+    if (route === 'admin') {
+      return {
+        title: 'Administrator Portal | RN DECORS',
+        description: 'Restricted administrator portal for RN DECORS.',
+        canonicalPath: '/admin/login',
+        robots: 'noindex, nofollow',
+      };
+    }
+
+    if (route === 'shop') {
+      const matchedCat = shopActiveCategory
+        ? CATEGORIES.find(
+            (c) =>
+              c.name.toLowerCase() === shopActiveCategory.toLowerCase() ||
+              c.id.toLowerCase() === shopActiveCategory.toLowerCase()
+          )
+        : undefined;
+
+      if (matchedCat) {
+        return {
+          title: `${matchedCat.name} in Sheohar, Bihar | RN DECORS Shop`,
+          description: `${matchedCat.tagline}. ${matchedCat.description} Explore verified ${matchedCat.name.toLowerCase()} at RN DECORS, Sheohar, Bihar.`,
+          canonicalPath: `/shop?category=${encodeURIComponent(matchedCat.name)}`,
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Shop Catalogue', path: '/shop' },
+            { name: matchedCat.name, path: `/shop?category=${encodeURIComponent(matchedCat.name)}` },
+          ],
+          product: selectedProduct,
+        };
+      }
+
+      return {
+        title: 'Shop Decorative Wall Panels & Surface Materials | RN DECORS Sheohar',
+        description:
+          'Browse all 23 verified wall panel products across 12 categories at RN DECORS, Sheohar, Bihar — 3D wall panels, PU stone, WPC louvers, fluted panels, UV marble sheets, charcoal panels & PVC wall panels.',
+        canonicalPath: '/shop',
+        breadcrumbs: [
+          { name: 'Home', path: '/' },
+          { name: 'Shop Catalogue', path: '/shop' },
+        ],
+        product: selectedProduct,
+      };
+    }
+
+    if (route === 'about') {
+      return {
+        title: 'About RN DECORS | Wall Panels Showroom in Sheohar, Bihar',
+        description:
+          'Learn about RN DECORS in Sheohar, Bihar (Proprietor: Rahul Kumar) — Design Your Dream Into Reality. Explore 16 showroom offerings and 12 verified decorative surface categories.',
+        canonicalPath: '/about',
+        breadcrumbs: [
+          { name: 'Home', path: '/' },
+          { name: 'About RN DECORS', path: '/about' },
+        ],
+      };
+    }
+
+    if (route === 'services') {
+      return {
+        title: 'Materials & Decorative Solutions | RN DECORS Sheohar, Bihar',
+        description:
+          'Explore 16 decorative wall panel, sheet, louver, and flooring offerings and 12 verified categories available through RN DECORS in Sheohar, Bihar.',
+        canonicalPath: '/services',
+        breadcrumbs: [
+          { name: 'Home', path: '/' },
+          { name: 'Services & Solutions', path: '/services' },
+        ],
+      };
+    }
+
+    if (route === 'gallery') {
+      return {
+        title: 'Our Showroom Gallery | Genuine Wall Panel Displays | RN DECORS Sheohar',
+        description:
+          'Inspect 25 genuine showroom photographs of 3D wall panels, PU stone, textured sheets, and architectural louvers on display at RN DECORS, Sheohar, Bihar.',
+        canonicalPath: '/gallery',
+        breadcrumbs: [
+          { name: 'Home', path: '/' },
+          { name: 'Showroom Gallery', path: '/gallery' },
+        ],
+      };
+    }
+
+    if (route === 'contact') {
+      return {
+        title: 'Contact RN DECORS | Wall Panels Shop in Sheohar, Bihar',
+        description:
+          'Visit RN DECORS at Near New Bus Stand, Ward No. 2, Sheohar, Bihar – 843329 or send a WhatsApp or email enquiry to Proprietor Rahul Kumar for interior and exterior wall panel quotations.',
+        canonicalPath: '/contact',
+        breadcrumbs: [
+          { name: 'Home', path: '/' },
+          { name: 'Contact Us', path: '/contact' },
+        ],
+      };
+    }
+
+    return {
+      title: 'RN DECORS | Decorative Wall Panels & Interior Materials in Sheohar, Bihar',
+      description:
+        'RN DECORS — Design Your Dream Into Reality. Showroom in Sheohar, Bihar for 3D wall panels, PU stone, WPC louvers, fluted panels, UV marble sheets, charcoal panels & PVC wall panels.',
+      canonicalPath: '/',
+      breadcrumbs: [{ name: 'Home', path: '/' }],
+      product: selectedProduct,
+    };
+  }, [route, shopActiveCategory, selectedProduct]);
+
+  useDocumentSeo(seoConfig);
 
   const handleOpenProduct = (product: Product, contextList?: Product[]) => {
     setProductNavList(contextList && contextList.length > 0 ? contextList : PRODUCTS);
@@ -200,6 +314,7 @@ export function App() {
               onNavigateHome={navigateToHome}
               initialCategory={shopInitialCategory}
               initialSearch={shopInitialSearch}
+              onActiveCategoryChange={setShopActiveCategory}
             />
           </Suspense>
         ) : route === 'about' ? (
