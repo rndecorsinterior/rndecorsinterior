@@ -210,7 +210,7 @@ export function App() {
       return {
         title: 'About RN DECORS | Wall Panels Showroom in Sheohar, Bihar',
         description:
-          'Learn about RN DECORS in Sheohar, Bihar (Proprietor: Rahul Kumar) — Design Your Dream Into Reality. Explore 16 showroom offerings and 12 verified decorative surface categories.',
+          'Learn about RN DECORS (also searched as RN Decor Interior) in Sheohar, Bihar (Proprietor: Rahul Kumar) — Design Your Dream Into Reality. Explore 16 showroom offerings and 12 verified decorative surface categories.',
         canonicalPath: '/about',
         breadcrumbs: [
           { name: 'Home', path: '/' },
@@ -249,7 +249,7 @@ export function App() {
       return {
         title: 'Contact RN DECORS | Wall Panels Shop in Sheohar, Bihar',
         description:
-          'Visit RN DECORS at Near New Bus Stand, Ward No. 2, Sheohar, Bihar – 843329 or send a WhatsApp or email enquiry to Proprietor Rahul Kumar for interior and exterior wall panel quotations.',
+          'Visit RN DECORS (RN Decor Interior) at Near New Bus Stand, Ward No. 2, Sheohar, Bihar – 843329 or send a WhatsApp or email enquiry to Proprietor Rahul Kumar for interior and exterior wall panel quotations.',
         canonicalPath: '/contact',
         breadcrumbs: [
           { name: 'Home', path: '/' },
@@ -259,9 +259,9 @@ export function App() {
     }
 
     return {
-      title: 'RN DECORS | Decorative Wall Panels & Interior Materials in Sheohar, Bihar',
+      title: 'RN DECORS (RN Decor Interior) | Decorative Wall Panels in Sheohar, Bihar',
       description:
-        'RN DECORS — Design Your Dream Into Reality. Showroom in Sheohar, Bihar for 3D wall panels, PU stone, WPC louvers, fluted panels, UV marble sheets, charcoal panels & PVC wall panels.',
+        'RN DECORS (also known as RN Decor Interior and RN Decors Interior) is a decorative wall panels and interior materials showroom in Sheohar, Bihar. Explore 3D wall panels, PU stone, WPC louvers, fluted panels, UV marble sheets, charcoal panels and PVC wall panels.',
       canonicalPath: '/',
       breadcrumbs: [{ name: 'Home', path: '/' }],
       product: selectedProduct,

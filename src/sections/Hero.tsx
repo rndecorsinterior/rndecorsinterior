@@ -79,7 +79,7 @@ export const Hero = () => {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="text-sm sm:text-lg text-[#E9E1D3] font-sans max-w-2xl leading-relaxed mb-6 sm:mb-8 font-normal drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]"
           >
-            Architectural interior &amp; exterior wall panel systems — sculpted 3D polymer slabs, exterior WPC louvers, liquid-gold UV marble sheets, and lightweight high-relief PU stone panels.
+            RN DECORS (RN Decor Interior) in Sheohar, Bihar — architectural interior &amp; exterior wall panel systems including sculpted 3D polymer slabs, exterior WPC louvers, liquid-gold UV marble sheets, and lightweight high-relief PU stone panels.
           </motion.p>
 
           {/* Action Buttons: Gold CTA + Dark Green WhatsApp CTA + Walnut Consultation */}

@@ -56,7 +56,7 @@ export const About = () => {
               </h3>
 
               <p className="text-sm text-[#5C4E43] font-sans leading-relaxed">
-                RN DECORS is a dedicated architectural materials showroom located in Sheohar, Bihar, led by Proprietor <strong className="text-[#171310] font-bold">Rahul Kumar</strong>. We supply refined interior and exterior wall panel systems — including sculpted 3D polymer slabs, high-relief PU mountain stone, wood-plastic composite louvers, and liquid-gold UV marble sheets.
+                RN DECORS (also searched for as RN Decor Interior / RN Decors Interior) is a dedicated architectural materials showroom located in Sheohar, Bihar, led by Proprietor <strong className="text-[#171310] font-bold">Rahul Kumar</strong>. We supply refined interior and exterior wall panel systems — including sculpted 3D polymer slabs, high-relief PU mountain stone, wood-plastic composite louvers, and liquid-gold UV marble sheets.
               </p>
 
               <p className="text-sm text-[#5C4E43] font-sans leading-relaxed">

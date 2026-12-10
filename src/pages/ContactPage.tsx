@@ -155,7 +155,7 @@ export const ContactPage = ({ onNavigateHome, onNavigateShop }: ContactPageProps
               </h1>
 
               <p className="text-sm sm:text-base text-[#5C4E43] max-w-2xl leading-relaxed">
-                Visit our Sheohar showroom or connect directly with Proprietor{' '}
+                Visit the RN DECORS (RN Decor Interior) showroom in Sheohar, Bihar or connect directly with Proprietor{' '}
                 <strong className="text-[#171310]">{BUSINESS_INFO.owner.name}</strong> to discuss interior and exterior wall panel requirements, inspect physical samples, and request material quotations.
               </p>
             </div>

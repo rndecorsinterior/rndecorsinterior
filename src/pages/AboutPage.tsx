@@ -186,7 +186,7 @@ export const AboutPage = ({
               </div>
 
               <p className="text-sm sm:text-base text-[#5C4E43] font-sans leading-relaxed">
-                Led by Proprietor <strong className="text-[#171310]">Rahul Kumar</strong>, <strong className="text-[#171310]">{BUSINESS_INFO.name}</strong> operates as a dedicated interior and exterior wall panel showroom located at {BUSINESS_INFO.address.full}. Guided by our official tagline, <em>&ldquo;{BUSINESS_INFO.tagline}.&rdquo;</em>, we help homeowners, interior designers, and contractors evaluate architectural surface materials in person.
+                Led by Proprietor <strong className="text-[#171310]">Rahul Kumar</strong>, <strong className="text-[#171310]">{BUSINESS_INFO.name}</strong> (also searched for as RN Decor Interior / RN Decors Interior) operates as a dedicated interior and exterior wall panel showroom located at {BUSINESS_INFO.address.full}. Guided by our official tagline, <em>&ldquo;{BUSINESS_INFO.tagline}.&rdquo;</em>, we help homeowners, interior designers, and contractors evaluate architectural surface materials in person.
               </p>
 
               <p className="text-sm sm:text-base text-[#5C4E43] font-sans leading-relaxed">
